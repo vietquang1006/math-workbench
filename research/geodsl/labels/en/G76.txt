@@ -1,0 +1,4 @@
+Let $ABC$ be a right triangle at $A$ with altitude $AD$. Let $I$ be the midpoint of $AD$; let $E,F$ be the reflections of $D$ in $IC,IB$, respectively. The lines $BF,CE$ meet at the point $K$, and the line $AK$ meets $BC$ at $L$. Let $H$ be the foot of the altitude from $K$ to $BC$, and $M$ the midpoint of $HK$.
+a) Prove that $BD=CL$.
+b) Prove that $4S_{ABC}=3S_{KBC}$.
+c) Let $P,Q$ be the feet of the perpendiculars from $D$ to $AB,AC$, respectively. Prove that $PQ$ is perpendicular to $DM$.

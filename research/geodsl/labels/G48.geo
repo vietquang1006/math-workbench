@@ -1,0 +1,8 @@
+A, B, C = equilateral()
+D = point_on(segment(A, B))
+E = along(ray(C, A), len(A, D))
+F = along(opposite_ray(B, A), len(A, D))
+G = midpoint(D, E)
+claim perpendicular(line(F, G), line(G, C))
+draw polygon(A, B, C); segment(B, F); segment(D, E); segment(F, G); segment(G, C)
+mark right_angle(F, G, C)

@@ -1,0 +1,4 @@
+Given a circle $(O)$ and a fixed chord $BC$ that does not pass through the centre. A point $A$ moves on $(O)$ such that triangle $ABC$ is acute, with altitudes $AD,BE,CF$ meeting at $H$. The line through $O$ perpendicular to the bisector of the angle $\widehat{BAC}$ meets $AB,AC$ at $P$ and $Q$, respectively. The bisector of $\widehat{BAC}$ meets $BC$ and the circle $(O)$ at $J$ and $K$, respectively ($K$ different from $A$).
+a) Prove that the quadrilateral $APKQ$ is a rhombus.
+b) Let $M$ be the midpoint of $BC$ and $N$ the intersection of the line $AK$ with $EF$. Let $G$ be the intersection of the line through $N$ perpendicular to $EF$ and the line through $J$ perpendicular to $BC$. Prove that the three points $A,G,M$ are collinear.
+c) Suppose that the radius of the circle $(O)$ is $R$. Find the maximum value of the sum $DE+DF+EF$.

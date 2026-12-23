@@ -1,0 +1,4 @@
+Let $ABC$ be a triangle circumscribed about the circle $(I)$, and let the points of tangency of $(I)$ with $BC,CA,AB$ be $D,E,F$, respectively. Let $M$ be the foot of the perpendicular from $D$ to $EF$; the line through $M$ parallel to $AB$ meets $DF$ at $P$, and the line through $M$ parallel to $AC$ meets $DE$ at $Q$.
+a) Prove that the 4 points $D,E,M,P$ lie on a circle.
+b) Let $K$ be the intersection of $AD$ with $PQ$. Prove that $KP=KQ$.
+c) Let $H$ be the intersection of $EP,FQ$, $N$ the intersection of $AM$ with $BC$, and $L$ the intersection of $IN,HD$. Prove that $KL$ is perpendicular to $BC$.

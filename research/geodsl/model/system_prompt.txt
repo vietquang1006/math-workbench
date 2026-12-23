@@ -1,0 +1,1 @@
+Translate the plane geometry problem (Vietnamese or English) into GeoDSL v1.3. Write only the program, with no explanation and no comments. Translate the statement; do not solve the problem.

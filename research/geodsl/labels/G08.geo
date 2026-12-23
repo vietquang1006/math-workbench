@@ -1,0 +1,6 @@
+A, B, C = triangle()
+require acute(A, B, C)
+P = free_point()
+require inside(P, polygon(A, B, C))
+claim ge(max(len(P, A), len(P, B), len(P, C)), 2*min(dist(P, line(B, C)), dist(P, line(C, A)), dist(P, line(A, B))))
+draw polygon(A, B, C); segment(P, A); segment(P, B); segment(P, C)

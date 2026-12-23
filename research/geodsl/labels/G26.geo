@@ -1,0 +1,7 @@
+A, B, C = right_triangle()
+H = foot(A, line(B, C))
+require eq(len(A, B)/len(A, C), 3/4)
+require eq(len(B, C), 15)
+find len(C, H)
+draw segment(A, H)
+mark right_angle(A, H, C)

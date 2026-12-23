@@ -1,0 +1,4 @@
+Given a circle $(O)$ with diameter $AB$ and a point $M$ inside $(O)$ ($M\ne A,B$). The bisector of $\widehat{AMB}$ meets $(O)$ at $N$, and the external bisector of $\widehat{AMB}$ meets $NA,NB$ at $P,Q$, respectively. The line $MB$ meets the circle with diameter $PN$ at $S$, the line $MA$ meets the circle with diameter $NQ$ at $R$, the line through $R$ parallel to $PQ$ meets $NA$ at $C$, and the line through $S$ parallel to $PQ$ meets $NB$ at $D$.
+a) Prove that $\widehat{BNS}=\widehat{CNR}$.
+b) Prove that $AB\parallel CD$.
+c) Let $I$ be the intersection of $DC$ and $RS$. Prove that $N,O,I$ are collinear.

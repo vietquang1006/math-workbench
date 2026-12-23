@@ -1,0 +1,1 @@
+Find the value of the parameter $m$ such that the three lines $(d_1): y=x+2$; $(d_2): y=-2x-1$ and $(d_3): y=(2m-1)x+3-m$ are concurrent.

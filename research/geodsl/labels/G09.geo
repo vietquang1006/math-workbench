@@ -1,0 +1,8 @@
+A, B, C, D = trapezoid()
+require eq(len(A, B), 12)
+require eq(len(C, D), 20)
+M = point_on(segment(A, D))
+N = intersect(parallel(M, line(A, B)), line(B, C))
+require eq(area(A, B, N, M), area(M, N, C, D))
+find len(M, N)
+draw polygon(A, B, C, D); segment(M, N)

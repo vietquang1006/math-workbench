@@ -1,0 +1,4 @@
+Let $ABC$ be a triangle with three acute angles inscribed in the circle $(O;R)$. Draw the altitude $AD$ of the triangle and the diameter $AK$ of $(O)$. Draw $BE,CF$ perpendicular to $AK$.
+a) Prove that $ABDE$ and $ACFD$ are cyclic quadrilaterals.
+b) Prove that $\triangle ABC\backsim\triangle DEF$ and $DF\perp AB$.
+c) Let $BC$ be fixed and let the point $A$ move on the major arc $BC$. Prove that the circumcentre of triangle $DEF$ is a fixed point.

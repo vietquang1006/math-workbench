@@ -1,0 +1,5 @@
+A, B, C = right_triangle()
+require eq(angle(A, B, C), 60)
+require eq(len(A, B), 4)
+find radius(circumcircle(A, B, C))
+draw circumcircle(A, B, C)

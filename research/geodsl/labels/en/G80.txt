@@ -1,0 +1,4 @@
+Given a circle $(O)$ with diameter $AB$. Consider a chord $CD$ that does not pass through $O$ and is not perpendicular to $AB$, and $CD$ meets $AB$ at $I$. Let $H,K$ be the orthogonal projections of $I$ onto $AC$ and $AD$, respectively.
+a) Prove that the triangles $IHK$ and $BCD$ are similar.
+b) Prove that $S_{\triangle ACD}>4S_{\triangle HIK}$.
+c) The tangent at the point $A$ to the circle $(O)$ meets $CD$ at $T$. The two lines $BC$ and $BD$ meet the ray $TO$ at $E$ and $F$, respectively; $AF$ meets $(O)$ at $P$, and $AE$ meets $(O)$ at $Q$. Prove that the quadrilateral $CDPQ$ is a rectangle.

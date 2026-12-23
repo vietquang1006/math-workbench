@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle ($AB<AC$) inscribed in the circle $(O)$. Let $M$ be the midpoint of the segment $BC$. The line $MO$ meets the circle $(O)$ at two points $E,F$ ($ME<MF$). The line through $E$ perpendicular to the line $AC$ meets it at $D$. Let $H$ be the orthocentre of triangle $ABC$ and $S$ the midpoint of the segment $HE$.
+a) Prove that triangle $BAF$ is similar to triangle $MDC$.
+b) The line $AH$ meets the circle $(O)$ again at $Q$. The line $QF$ meets the line $BC$ at $T$. Prove that $S$ lies on the line $MD$ and $\widehat{TSO}=90^\circ$.
+c) The line through $S$ perpendicular to the line $BS$ meets the line $AC$ at $P$. Prove that $PA=PF$.

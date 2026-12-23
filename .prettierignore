@@ -1,0 +1,6 @@
+dist
+coverage
+pnpm-lock.yaml
+apps/web/public/core
+research
+docs/geodsl

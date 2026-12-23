@@ -1,0 +1,4 @@
+Let $ABC$ be an acute, scalene triangle ($AB<AC$) inscribed in the circle $(O)$. Take a point $D$ on the minor arc $AC$ such that $AB=2AD$. The internal bisector of $\widehat{BAD}$ meets the side $BC$ at $E$, and the circumcircle of triangle $AEC$ meets $AD$ at $F$ other than $A$.
+a) Prove that $CF$ is the external bisector of $\widehat{BCD}$.
+b) Let $M$ be the midpoint of $AE$, and let the line $CD$ meet the circumcircle of triangle $AEC$ again at $K$. Prove that the triangles $EFK$ and $AKM$ are isosceles.
+c) The line $FM$ meets $AB$ at $G$. Prove that $MF=2MG$.

@@ -1,0 +1,3 @@
+Let $ABC$ be an acute, scalene triangle inscribed in the circle $(O)$, with altitudes $AD,BE,CF$ meeting at $H$. Let $M$ be the midpoint of $BC$, and let the bisector of the angle $A$ meet $(O)$ at $K$ other than $A$. Take $G$ on the side $BC$ such that $HG\parallel AK$, and let $N$ be the intersection point, other than $A$, of the circumcircle of triangle $AEF$ with the circle $(O)$.
+a) Let $P$ be the intersection of $DE$ and $CN$. Prove that triangle $DFP$ is isosceles.
+b) Prove that $N,G,K$ are collinear.

@@ -1,0 +1,4 @@
+Given a circle $(O;R)$ and a fixed chord $BC$ that does not pass through the centre $O$. A point $A$ moves on $(O;R)$ such that triangle $ABC$ is acute and $AB\ne AC$. The altitudes $AD,BE,CF$ of triangle $ABC$ meet at the point $H$. The line $EF$ meets $(O;R)$ at two points $P$ and $Q$ (the point $F$ lies between the points $P$ and $E$). Let $M$ be the midpoint of the side $BC$. Prove that:
+a) $AP^2=AQ^2=AH\cdot AD$.
+b) The four points $P,Q,M,D$ lie on a circle $(\omega)$.
+c) The centre $I$ of the circle $(\omega)$ moves on a fixed circle.

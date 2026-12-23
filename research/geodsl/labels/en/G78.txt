@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle ($AB<AC$) inscribed in the circle $(O)$. The line through $A$ parallel to the line $BC$ meets the circle $(O)$ again at $D$. Let $M$ be the midpoint of the segment $BC$. The line $DM$ meets the circle $(O)$ again at $S$.
+a) Prove that triangle $ACS$ is similar to triangle $BMS$.
+b) Let $J$ be the midpoint of the segment $AS$. The line $BJ$ meets the circle $(O)$ again at $T$. Prove that the line $CT$ is parallel to the line $AS$.
+c) The altitudes $DE,BF$ and $CK$ of triangle $BCD$ are concurrent at $H$. Let $L$ be the foot of the perpendicular from the point $H$ to the line $KF$. Prove that the lines $AE$ and $DL$ meet at a point on the circle $(O)$.

@@ -1,0 +1,3 @@
+Given a circle $(O)$ and a point $P$ inside the circle ($P$ does not coincide with $O$). Through $P$ draw two chords $AB$ and $CD$ of $(O)$. A line $d$ through $P$ meets the segments $AC$ and $BD$ at $M$ and $N$, respectively.
+a) Suppose that $d\perp OP$. Prove that $P$ is the midpoint of the segment $MN$.
+b) In the general case (that is, the line $d$ is not necessarily perpendicular to $OP$), suppose that $d$ meets the circle $(O)$ at two points $E$ and $F$ (such that $M$ lies between $E$ and $P$). Prove that $\dfrac1{PE}+\dfrac1{PN}=\dfrac1{PF}+\dfrac1{PM}$.

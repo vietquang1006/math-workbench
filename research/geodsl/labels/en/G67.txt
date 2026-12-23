@@ -1,0 +1,4 @@
+Given a circle $(O;R)$ and a point $A$ such that $OA>2R$. From $A$ draw the two tangents $AB,AC$ to $(O)$ ($B,C$ are the points of tangency). Draw the chord $CD$ of $(O)$ parallel to $AB$. The line $AD$ meets $(O)$ at $E$ other than $D$ and meets $BC$ at $G$. The line through $G$ perpendicular to $OG$ meets the two lines $AB,AC$ at $M$ and $N$, respectively.
+a) Prove that triangle $OMN$ is isosceles.
+b) Let $I$ be the midpoint of $DE$, and let $OA$ meet $BC$ at $K$. Prove that $IE^2=IA\cdot IG$.
+c) The ray $BE$ meets $AC$ at $H$. Prove that $CE$ passes through the midpoint of $HG$.

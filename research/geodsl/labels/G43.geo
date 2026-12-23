@@ -1,0 +1,12 @@
+# G43 = Lâm Đồng Câu 5 (trắc nghiệm)
+# note: the figure is only in the picture; B and C are taken as points of (O) (the text names angle ACB and angle BAD)
+A = free_point()
+D = free_point()
+O = midpoint(A, D)
+c_O = circle(O, A)
+B = point_on(c_O)
+C = point_on(c_O)
+require eq(angle(A, C, B), 76)
+find angle(B, A, D)
+draw c_O; segment(A, D); segment(A, B); segment(A, C); segment(C, B)
+label c_O "(O)"

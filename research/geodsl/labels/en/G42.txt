@@ -1,0 +1,2 @@
+Let $\triangle MNP$ be a right triangle at $N$. Which of the following relations is true?
+\quad A. $NP=MP\cdot\cos P$. \quad B. $NP=MN\cdot\cos P$. \quad C. $NP=MN\cdot\tan P$. \quad D. $NP=MP\cdot\cot P$.

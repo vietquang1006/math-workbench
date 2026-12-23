@@ -1,0 +1,4 @@
+Given a circle $(O;R)$ and a fixed chord $BC$ ($BC<2R$). A point $A$ moves on the circle $(O;R)$ such that triangle $ABC$ is acute. Let $H$ be the orthocentre of triangle $ABC$.
+a) The line containing the external bisector of the angle at the vertex $H$ of triangle $BHC$ meets $AB,AC$ at two points $M,N$, respectively. Prove that triangle $AMN$ is isosceles.
+b) Draw the altitudes $BE$ and $CF$ of triangle $ABC$. Let $S$ be the second intersection point, other than $A$, of the line $AH$ and the circle $(O)$. The line $SE$ meets the circle $(O)$ at a second point $X$ (other than $S$). Prove that the line $BX$ passes through the midpoint of the segment $EF$.
+c) The circumcircle of triangle $AMN$ meets the bisector of the angle $BAC$ at $K$. Prove that the point $K$ lies on a fixed circle.

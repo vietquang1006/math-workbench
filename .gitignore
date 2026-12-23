@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+# BusyTeX WASM assets are downloaded, not committed (step 2)
+apps/web/public/core/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

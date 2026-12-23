@@ -1,0 +1,2 @@
+Given the circle $(O)$ with diameter $AD$ and $\widehat{ACB}=76^\circ$ (see the figure below). The measure of $\widehat{BAD}$ is
+\quad A. $7^\circ$. \quad B. $21^\circ$. \quad C. $14^\circ$. \quad D. $28^\circ$.

@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle inscribed in the circle $(O)$. The altitudes $AD,BE,CF$ of triangle $ABC$ meet at $H$.
+a) Prove that $DA$ is the bisector of the angle $EDF$.
+b) Prove that $\dfrac{HD}{AD}+\dfrac{HE}{BE}+\dfrac{HF}{CF}=1$.
+c) Let $M$ be the intersection of the ray $EF$ with the circle $(O)$. Let $P,Q$ be the circumcentres of the triangles $BMF$ and $CME$, respectively. Prove that $AM\perp PQ$.

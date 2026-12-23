@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle ($AB<AC$) inscribed in the circle $(O)$. Let $M,N$ be the midpoints of $AB$ and $AC$, respectively. The line $MN$ meets $(O)$ at $P$ and $Q$ ($P$ on the minor arc $AB$, $Q$ on the minor arc $AC$). Take a point $D$ on the side $BC$ ($D\ne B,C$). The circumcircle of triangle $BDP$ meets $AB$ at $I$ ($I\ne B$). The line $DI$ meets $AC$ at $K$.
+a) Prove that the quadrilateral $AIPK$ is cyclic.
+b) Prove that $\dfrac{PK}{PD}=\dfrac{QB}{QA}$.
+c) Let $CP$ meet the circumcircle of triangle $BDP$ at $G$ ($G\ne P$). The line $IG$ meets $BC$ at $E$. Prove that as $D$ moves on the side $BC$, the ratio $\dfrac{CD}{CE}$ is constant.

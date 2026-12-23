@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle ($AB<AC$) inscribed in the circle $(O)$. The three altitudes $AD,BE,CF$ of triangle $ABC$ meet at $H$. Draw the diameter $AN$ of the circle $(O)$. Let $I$ and $M$ be the midpoints of $AH$ and $BC$, respectively.
+a) Prove that $BHCN$ is a parallelogram and $\widehat{EFD}=\widehat{EMC}$.
+b) Let $G$ be the intersection of $AM$ and $OH$. Prove that $IM$ is perpendicular to $EF$ and $G$ is the centroid of triangle $ABC$.
+c) The circle $(I)$ circumscribed about triangle $AEF$ meets the circle $(O)$ at $K$ ($K\ne A$). The tangents at $A$ and $K$ to the circle $(I)$ meet at $T$. Prove that $TM,AH,EF$ are concurrent.

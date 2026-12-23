@@ -1,0 +1,3 @@
+Let $MAB$ be an acute triangle inscribed in the circle $(O)$, with altitude $MH$. Let $E$ and $F$ be the orthogonal projections of $H$ onto $MA,MB$, respectively. The line through $M$ perpendicular to $EF$ meets $AB$ at $D$.
+a) Prove that $\widehat{EMD}=\widehat{BHF}$ and the three points $M,O,D$ are collinear.
+b) Prove that $\dfrac{MA}{MB}=\sqrt{\dfrac{AH}{BH}\cdot\dfrac{AD}{BD}}$.

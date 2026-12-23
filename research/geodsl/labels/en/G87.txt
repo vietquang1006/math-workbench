@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle (with $AB<BC<CA$), and let $I,J,M$ be the midpoints of the sides $AB,AC,BC$, respectively. Let $D$ be the intersection point of the two circles $(I;IA)$ and $(J;JA)$, with $D$ different from $A$.
+a) Prove that the quadrilateral $AIMJ$ is a parallelogram and the three points $B,D,C$ are collinear.
+b) The tangent to $(I;IA)$ at $A$ meets the line $MJ$ at the point $K$ and meets $(J;JA)$ at the point $P$, with $P$ different from $A$. The tangent to $(J;JA)$ at $A$ meets $(I;IA)$ at the point $Q$, with $Q$ different from $A$. Let $E$ be the reflection of $A$ in $D$. Prove that the quadrilateral $ADMK$ is cyclic and $\widehat{PAQ}+\widehat{PEQ}=180^\circ$.
+c) Let $S$ and $T$ be the intersections of the line $PQ$ with the two lines $BC$ and $AD$, respectively. Prove that $TP\cdot SQ=TQ\cdot SP$.

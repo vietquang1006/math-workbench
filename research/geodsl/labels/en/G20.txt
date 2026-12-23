@@ -1,0 +1,4 @@
+Let $ABC$ be an acute triangle, isosceles at $A$, with altitude $AH$. Take a point $O$ on the segment $AH$ such that $OH>OA$. The line $AB$ meets the circle with centre $O$ and radius $OB$ again at $T$. Take a point $E$ on the segment $AB$ such that $AE>AT$. The perpendicular bisector of the segment $CE$ meets the line $AH$ at $N$.
+a) Prove that the four points $A,E,N,C$ lie on a circle.
+b) The line through $A$ parallel to the line $BC$ meets the perpendicular bisector of the segment $CE$ at $K$. Let $F$ be the midpoint of the segment $ET$. Prove that $\widehat{OFK}=90^\circ$.
+c) Prove that the circle with centre $O$ and radius $OB$, the circle with diameter $NK$ and the line $TK$ pass through a common point.
