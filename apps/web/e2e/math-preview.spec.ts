@@ -49,6 +49,10 @@ test("an align* block renders as aligned rows", async ({ page }) => {
   const [first, second] = [await signs.nth(0).boundingBox(), await signs.nth(1).boundingBox()];
   expect(Math.abs(first!.x - second!.x)).toBeLessThan(1);
   expect(second!.y).toBeGreaterThan(first!.y + 10);
+  const hasScrollBar = await preview(page)
+    .locator(".formula-body")
+    .evaluate((el) => el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight);
+  expect(hasScrollBar).toBe(false);
 });
 
 test("no popup outside math or in a comment", async ({ page }) => {

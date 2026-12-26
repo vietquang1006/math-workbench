@@ -52,6 +52,7 @@ body {
 }
 .files button {
   all: unset;
+  box-sizing: border-box;
   cursor: pointer;
   display: block;
   width: 100%;
@@ -89,6 +90,8 @@ body {
 }
 .formula-body {
   min-width: 0;
+  /* KaTeX elements go a little past their box: without this, scroll bars appear. */
+  padding: 0.25rem;
   overflow: auto;
   font-size: 1.05rem;
 }
