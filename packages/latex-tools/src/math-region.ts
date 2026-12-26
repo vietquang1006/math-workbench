@@ -38,6 +38,15 @@ const MATH_ENVIRONMENTS = new Set([
 /** Commands whose argument is text again, so a `$` in it opens an inner formula. */
 const TEXT_COMMAND = /\\(?:text[a-z]*|mbox|hbox|intertext|shortintertext)\s*$/;
 
+/** Text with no meaning for the scan. Skipping it in one step keeps large documents fast. */
+const PLAIN_TEXT = /[^\\$%]+/y;
+const PLAIN_MATH = /[^\\$%{}\r\n]+/y;
+
+function skip(plain: RegExp, text: string, pos: number): number {
+  plain.lastIndex = pos;
+  return plain.test(text) ? plain.lastIndex : pos + 1;
+}
+
 interface Opening {
   delimiter: MathDelimiter;
   environment?: string;
@@ -119,7 +128,7 @@ function readRegion(text: string, from: number, opening: Opening): MathRegion {
       // "\" before a line break: let the next turn check for the end of the paragraph.
       pos = tag ? tag.end : pos + (/\\\s/.test(command) ? 1 : command.length);
     } else {
-      pos++;
+      pos = skip(PLAIN_MATH, text, pos);
     }
   }
   return finish(text.length, text.length, false);
@@ -162,7 +171,7 @@ export function findMathRegion(text: string, offset: number): MathRegion | null 
       if (offset <= region.to) return isInComment(text, region.from, offset) ? null : region;
       pos = region.to;
     } else {
-      pos++;
+      pos = skip(PLAIN_TEXT, text, pos);
     }
   }
   return null;
