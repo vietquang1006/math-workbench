@@ -5,8 +5,8 @@ One step per branch and per Claude Code session. Each step lists its scope, the 
 | Step | Content                                                                   | Status |
 | ---- | ------------------------------------------------------------------------- | ------ |
 | 0    | Monorepo, ports, IndexedDB storage, app shell, lint, tests, CI            | done   |
-| 1    | CodeMirror 6 editor + KaTeX math popup                                    | next   |
-| 2    | BusyTeX compile worker + PDF.js viewer + error log                        |        |
+| 1    | CodeMirror 6 editor + KaTeX math popup                                    | done   |
+| 2    | BusyTeX compile worker + PDF.js viewer + error log                        | next   |
 | 3    | Files and folders, images, zip import/export, project list                |        |
 | 4    | SyncTeX (PDF ↔ source), editor polish                                     |        |
 | 5    | Geometry problem → GeoDSL → figure → TikZ                                 |        |

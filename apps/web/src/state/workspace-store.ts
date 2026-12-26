@@ -29,7 +29,8 @@ interface WorkspaceState {
   setActivePath(path: FilePath): void;
   /** Change the active text file. Saving is debounced by the caller. */
   editActive(content: string): void;
-  saveActive(services: Services): Promise<void>;
+  /** Save the active file, or the file at `path` (a file that was active before). */
+  saveActive(services: Services, path?: FilePath): Promise<void>;
   runCompile(services: Services): Promise<void>;
 }
 
@@ -63,10 +64,11 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     set({ project: upsertFile(project, { kind: "text", path: activePath, content }) });
   },
 
-  async saveActive({ projects }) {
+  async saveActive({ projects }, path) {
     const { project, activePath } = get();
-    if (!project || !activePath) return;
-    const file = findFile(project, activePath);
+    const target = path ?? activePath;
+    if (!project || !target) return;
+    const file = findFile(project, target);
     if (file) await projects.saveFile(project.meta.id, file);
   },
 
@@ -84,8 +86,14 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   },
 }));
 
-export const selectActiveText = (s: WorkspaceState): string | null => {
-  if (!s.project || !s.activePath) return null;
-  const f = findFile(s.project, s.activePath);
+function textAt(project: Project | null, path: FilePath | null | undefined): string | null {
+  if (!project || !path) return null;
+  const f = findFile(project, path);
   return isTextFile(f) ? f.content : null;
-};
+}
+
+export const selectActiveText = (s: WorkspaceState): string | null =>
+  textAt(s.project, s.activePath);
+
+export const selectMainText = (s: WorkspaceState): string | null =>
+  textAt(s.project, s.project?.meta.mainFile);

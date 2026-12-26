@@ -11,5 +11,10 @@ export default defineConfig({
     },
   },
   worker: { format: "es" },
-  test: { environment: "jsdom" },
+  test: {
+    environment: "jsdom",
+    // e2e/ holds the Playwright tests (pnpm e2e).
+    include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["src/test/setup.ts"],
+  },
 });
