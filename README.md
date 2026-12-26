@@ -16,6 +16,7 @@ Requirements: Node 22.12 or newer, pnpm 10 (`corepack enable` installs pnpm).
 pnpm install
 pnpm dev          # http://localhost:5173
 pnpm check        # format, lint, typecheck, tests, build (the same as CI)
+pnpm e2e          # browser tests (Playwright; uses your installed Chrome)
 ```
 
 ## Structure
@@ -28,7 +29,7 @@ apps/web/                 React + Vite app (UI only)
 packages/core/            domain model + ports (interfaces); no dependencies
 packages/storage-local/   ProjectRepository on IndexedDB
 packages/tex-engine/      Compiler: BusyTeX in a Web Worker (step 2)
-packages/latex-tools/     pure LaTeX text functions: math regions, macros (step 1)
+packages/latex-tools/     pure LaTeX text functions: math regions, macros
 services/                 server parts, later: OCR, compile fallback, accounts API
 docs/                     architecture, decision records, roadmap, GeoDSL spec
 research/geodsl/          Python GeoDSL prototype + 83 test labels (step 5)
@@ -47,8 +48,8 @@ Details and acceptance criteria: `docs/roadmap.md`.
 | Step | Content                                                      | Status |
 | ---- | ------------------------------------------------------------ | ------ |
 | 0    | Monorepo structure, ports, local storage, app shell, CI      | done   |
-| 1    | CodeMirror 6 editor, math region detection, KaTeX popup      | next   |
-| 2    | BusyTeX compile worker, PDF.js viewer, error log             |        |
+| 1    | CodeMirror 6 editor, math region detection, KaTeX popup      | done   |
+| 2    | BusyTeX compile worker, PDF.js viewer, error log             | next   |
 | 3    | Files and folders, images, zip import/export                 |        |
 | 4    | SyncTeX: PDF ↔ source navigation                             |        |
 | 5    | Geometry problem → TikZ in the editor                        |        |

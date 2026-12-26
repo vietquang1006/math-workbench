@@ -9,6 +9,7 @@ Read before work on a step: `docs/roadmap.md` (the step's scope and acceptance c
 - Install: `pnpm install` (Node >= 22.12, pnpm 10 via `corepack enable`)
 - Dev server: `pnpm dev` → http://localhost:5173
 - All checks (same as CI): `pnpm check` = format:check, lint, typecheck, test, build
+- Browser tests (Playwright, installed Chrome; a separate CI job): `pnpm e2e`; without the typing-speed test: `pnpm e2e --grep-invert @perf`
 - One package's tests: `pnpm --filter @lw/core test`; one file: `pnpm --filter @lw/web exec vitest run src/test/App.test.tsx`
 - Format: `pnpm format`
 - GeoDSL engine (Python 3.10+, numpy, scipy): `python research/geodsl/tools/dslcheck.py research/geodsl/labels/G05.geo`
