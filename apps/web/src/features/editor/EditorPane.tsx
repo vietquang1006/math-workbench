@@ -65,9 +65,8 @@ function FileEditor({ path }: { path: string }) {
 
 /**
  * Save the file 500 ms after the last change. A save that still waits runs at once when the file
- * closes, the page is hidden, or the page starts to unload. IndexedDB is asynchronous, so the
- * browser can still stop a save that starts when the tab closes: "beforeunload" gives it the most
- * time, because "pagehide" comes too late for the write to finish.
+ * closes, the page is hidden, or the page unloads. The storage adapter makes sure that a save which
+ * starts while the page unloads is not lost.
  */
 function useDelayedSave(path: string): () => void {
   const services = useServices();
@@ -86,10 +85,10 @@ function useDelayedSave(path: string): () => void {
       if (document.visibilityState === "hidden") saveNow();
     };
     document.addEventListener("visibilitychange", onVisibilityChange);
-    window.addEventListener("beforeunload", saveNow);
+    window.addEventListener("pagehide", saveNow);
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
-      window.removeEventListener("beforeunload", saveNow);
+      window.removeEventListener("pagehide", saveNow);
       saveNow();
     };
   }, [saveNow]);

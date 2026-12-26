@@ -5,6 +5,8 @@
  *   projects: key = project id,          value = ProjectMeta
  *   files:    key = [projectId, path],   value = StoredFile (index "byProject" on projectId)
  * One record per file, so saving one file does not rewrite the whole project.
+ *
+ * saveFile() first keeps a copy in localStorage, so a page that closes loses nothing: see PendingSaves.
  */
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import type {
@@ -15,6 +17,7 @@ import type {
   ProjectMeta,
   ProjectRepository,
 } from "@lw/core";
+import { browserStorage, PendingSaves } from "./pending-saves";
 
 type StoredFile = ProjectFile & { projectId: ProjectId };
 
@@ -28,8 +31,11 @@ const DB_VERSION = 1;
 export class IndexedDbProjectRepository implements ProjectRepository {
   private readonly db: Promise<IDBPDatabase<WorkbenchDB>>;
 
-  constructor(dbName = "latex-workbench") {
-    this.db = openDB<WorkbenchDB>(dbName, DB_VERSION, {
+  private readonly pending: PendingSaves;
+
+  constructor(dbName = "latex-workbench", storage: Storage | null = browserStorage()) {
+    this.pending = new PendingSaves(`${dbName}.pending-save.`, storage);
+    const opened = openDB<WorkbenchDB>(dbName, DB_VERSION, {
       upgrade(db, oldVersion) {
         // Each schema change gets a new "if (oldVersion < N)" block. Never edit an old block.
         if (oldVersion < 1) {
@@ -39,6 +45,24 @@ export class IndexedDbProjectRepository implements ProjectRepository {
         }
       },
     });
+    // Every method waits for this, so nobody reads a file before its last save is restored.
+    this.db = opened.then(async (db) => {
+      await this.restorePendingSaves(db);
+      return db;
+    });
+  }
+
+  private async restorePendingSaves(db: IDBPDatabase<WorkbenchDB>): Promise<void> {
+    for (const { save, remove } of this.pending.all()) {
+      try {
+        // False when the project was deleted: the copy has no use then.
+        await putFile(db, save.projectId, save.file);
+        remove();
+      } catch (e) {
+        // Keep the copy for the next start. The other projects must still open.
+        console.error("Could not restore an unfinished save", e);
+      }
+    }
   }
 
   async list(): Promise<ProjectMeta[]> {
@@ -56,6 +80,7 @@ export class IndexedDbProjectRepository implements ProjectRepository {
   }
 
   async save(project: Project): Promise<void> {
+    this.pending.removeProject(project.meta.id);
     const db = await this.db;
     const tx = db.transaction(["projects", "files"], "readwrite");
     const filesStore = tx.objectStore("files");
@@ -69,20 +94,20 @@ export class IndexedDbProjectRepository implements ProjectRepository {
   }
 
   async saveFile(id: ProjectId, file: ProjectFile): Promise<void> {
-    const db = await this.db;
-    const tx = db.transaction(["projects", "files"], "readwrite");
-    const meta = await tx.objectStore("projects").get(id);
-    if (!meta) throw new Error(`No project ${id}`);
-    await tx.objectStore("files").put({ ...file, projectId: id });
-    await tx.objectStore("projects").put({ ...meta, updatedAt: Date.now() });
-    await tx.done;
+    // Before the first "await": this line runs even when the page is about to close.
+    const removeCopy = file.kind === "text" ? this.pending.add({ projectId: id, file }) : null;
+    const saved = await putFile(await this.db, id, file);
+    removeCopy?.();
+    if (!saved) throw new Error(`No project ${id}`);
   }
 
   async deleteFile(id: ProjectId, path: FilePath): Promise<void> {
+    this.pending.remove(id, path);
     await (await this.db).delete("files", [id, path]);
   }
 
   async delete(id: ProjectId): Promise<void> {
+    this.pending.removeProject(id);
     const db = await this.db;
     const tx = db.transaction(["projects", "files"], "readwrite");
     const keys = await tx.objectStore("files").index("byProject").getAllKeys(id);
@@ -90,6 +115,22 @@ export class IndexedDbProjectRepository implements ProjectRepository {
     await tx.objectStore("projects").delete(id);
     await tx.done;
   }
+}
+
+/** Write one file and the new updatedAt. Returns false when the project does not exist. */
+async function putFile(
+  db: IDBPDatabase<WorkbenchDB>,
+  id: ProjectId,
+  file: ProjectFile,
+): Promise<boolean> {
+  const tx = db.transaction(["projects", "files"], "readwrite");
+  const meta = await tx.objectStore("projects").get(id);
+  if (meta) {
+    await tx.objectStore("files").put({ ...file, projectId: id });
+    await tx.objectStore("projects").put({ ...meta, updatedAt: Date.now() });
+  }
+  await tx.done;
+  return meta !== undefined;
 }
 
 function stripProjectId(f: StoredFile): ProjectFile {

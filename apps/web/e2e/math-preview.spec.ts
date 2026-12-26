@@ -82,7 +82,12 @@ test("the preview mode and the text are still there after a reload", async ({ pa
   await page.keyboard.type(" + y");
   await expect(page.locator(".cm-panels-bottom").locator(preview(page))).toBeVisible();
   await expect(preview(page).locator(".katex")).toBeVisible();
-  // No wait for the 500 ms delay: the page saves when it unloads.
+  // The worst case of a reload: the page is gone before IndexedDB can write anything.
+  await page.evaluate(() => {
+    IDBDatabase.prototype.transaction = () => {
+      throw new Error("The page is closing");
+    };
+  });
   await page.keyboard.type("!");
   await page.reload();
   await expect(select).toHaveValue("bar");

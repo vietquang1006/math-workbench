@@ -51,3 +51,86 @@ describe("IndexedDbProjectRepository", () => {
     expect((await repo.list()).map((m) => m.name)).toEqual(["A"]);
   });
 });
+
+/** The parts of localStorage that the adapter uses. `limit` = most characters in one value. */
+function fakeStorage(limit = Infinity): Storage {
+  const items = new Map<string, string>();
+  return {
+    get length() {
+      return items.size;
+    },
+    key: (i) => [...items.keys()][i] ?? null,
+    getItem: (k) => items.get(k) ?? null,
+    setItem(k, v) {
+      if (v.length > limit) throw new DOMException("full", "QuotaExceededError");
+      items.set(k, v);
+    },
+    removeItem: (k) => void items.delete(k),
+    clear: () => items.clear(),
+  };
+}
+
+describe("saves that the page did not finish", () => {
+  const main = (content: string) => ({ kind: "text", path: "main.tex", content }) as const;
+
+  /** A saved project, and a copy of localStorage as it was in the middle of a save. */
+  async function closedDuringSave() {
+    const name = `test-${crypto.randomUUID()}`;
+    const project = createProject("A", 1);
+    await new IndexedDbProjectRepository(name, null).save(project);
+
+    const storage = fakeStorage();
+    const neverOpens = new IndexedDbProjectRepository(name, storage);
+    Object.assign(neverOpens, { db: new Promise(() => {}) }); // the page closes: no write happens
+    void neverOpens.saveFile(project.meta.id, main("last words"));
+    return { name, project, id: project.meta.id, storage };
+  }
+
+  const contentOf = async (repo: IndexedDbProjectRepository, id: Parameters<typeof repo.get>[0]) =>
+    (await repo.get(id))?.files[0];
+
+  it("restores them at the next start", async () => {
+    const { name, id, storage } = await closedDuringSave();
+    expect(storage).toHaveLength(1);
+    const next = new IndexedDbProjectRepository(name, storage);
+    expect(await contentOf(next, id)).toMatchObject({ content: "last words" });
+    expect(storage).toHaveLength(0);
+  });
+
+  it("keeps no copy after a complete save", async () => {
+    const { name, id, storage } = await closedDuringSave();
+    const next = new IndexedDbProjectRepository(name, storage);
+    await Promise.all([next.saveFile(id, main("one")), next.saveFile(id, main("two"))]);
+    expect(storage).toHaveLength(0);
+    expect(await contentOf(next, id)).toMatchObject({ content: "two" });
+  });
+
+  it("drops the copy of a deleted project", async () => {
+    const { name, id, storage } = await closedDuringSave();
+    await new IndexedDbProjectRepository(name, null).delete(id);
+    const next = new IndexedDbProjectRepository(name, storage);
+    expect(await next.list()).toEqual([]);
+    expect(storage).toHaveLength(0);
+  });
+
+  it("still saves, and leaves no old copy, when localStorage is full", async () => {
+    const { name, id } = await closedDuringSave();
+    const storage = fakeStorage(200);
+    const repo = new IndexedDbProjectRepository(name, storage);
+    const long = "x".repeat(500);
+    void repo.saveFile(id, main("short"));
+    const saved = repo.saveFile(id, main(long));
+    expect(storage).toHaveLength(0);
+    await saved;
+    expect(await contentOf(repo, id)).toMatchObject({ content: long });
+  });
+
+  it("does not keep a copy for a project that does not exist", async () => {
+    const storage = fakeStorage();
+    const repo = new IndexedDbProjectRepository(`test-${crypto.randomUUID()}`, storage);
+    await expect(repo.saveFile(createProject("B").meta.id, main("x"))).rejects.toThrow(
+      "No project",
+    );
+    expect(storage).toHaveLength(0);
+  });
+});
