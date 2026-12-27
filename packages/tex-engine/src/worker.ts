@@ -85,6 +85,7 @@ async function download(engine: CompileSession, keys: string[]): Promise<void> {
   );
   await engine.addPackageFiles(files);
   await engine.storePackageFiles(files);
+  post({ type: "progress", message: "Compiling…" });
 }
 
 let session: Promise<CompileSession> | null = null;
