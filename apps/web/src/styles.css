@@ -12,7 +12,7 @@ body {
 }
 .shell {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   height: 100dvh;
 }
 .topbar {
@@ -28,6 +28,11 @@ body {
 .project-name {
   flex: 1;
   opacity: 0.8;
+}
+.save-errors .error {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
 }
 .panes {
   display: grid;

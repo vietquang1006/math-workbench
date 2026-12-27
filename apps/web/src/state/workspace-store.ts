@@ -46,6 +46,8 @@ export interface WorkspaceState {
   pdf: Uint8Array | null;
   target: EditorTarget | null;
   loadError: string | null;
+  /** What could not be saved ("main.tex") -> why. A later good save of the same thing removes it. */
+  saveErrors: Readonly<Record<string, string>>;
 
   /** Open the newest project, or create a starter project on first use. */
   openLastOrCreate(services: Services): Promise<void>;
@@ -79,6 +81,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   pdf: null,
   target: null,
   loadError: null,
+  saveErrors: {},
 
   openLastOrCreate(services) {
     opening ??= open(services).finally(() => (opening = null));
@@ -100,7 +103,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     const target = path ?? activePath;
     if (!project || !target) return;
     const file = findFile(project, target);
-    if (file) await projects.saveFile(project.meta.id, file);
+    if (file) await trySave(target, () => projects.saveFile(project.meta.id, file));
   },
 
   async setEngine({ projects }, engine) {
@@ -108,7 +111,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     if (!project) return;
     const meta = { ...project.meta, engine, updatedAt: Date.now() };
     set({ project: { ...project, meta } });
-    await projects.saveMeta(meta);
+    await trySave("the TeX engine setting", () => projects.saveMeta(meta));
   },
 
   async runCompile(services) {
@@ -181,6 +184,19 @@ async function open({ projects }: Services): Promise<void> {
   } catch (e) {
     useWorkspace.setState({ loadError: messageOf(e) });
   }
+}
+
+/** Run a save. A failure goes to `saveErrors`, so the user sees it. */
+async function trySave(what: string, save: () => Promise<void>): Promise<void> {
+  let error: string | null = null;
+  try {
+    await save();
+  } catch (e) {
+    error = messageOf(e);
+  }
+  const { [what]: old, ...others } = useWorkspace.getState().saveErrors;
+  if (error !== null) useWorkspace.setState({ saveErrors: { ...others, [what]: error } });
+  else if (old !== undefined) useWorkspace.setState({ saveErrors: others });
 }
 
 function textAt(project: Project | null, path: FilePath | null | undefined): string | null {

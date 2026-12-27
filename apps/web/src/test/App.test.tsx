@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { EditorView } from "@codemirror/view";
 import { createProject, findFile, upsertFile, type Project } from "@lw/core";
@@ -109,6 +109,37 @@ describe("Editor", () => {
     await waitFor(async () => expect(await savedText(projects, "main.tex")).toContain("% quick"), {
       timeout: 200,
     });
+  });
+
+  it("shows a failed save until the same file is saved", async () => {
+    const projects = await openApp(twoFiles());
+    const saveFile = vi.spyOn(projects, "saveFile");
+    saveFile.mockRejectedValueOnce(new Error("disk is full"));
+    type(editorOf("main.tex"), "% one");
+    const alert = await screen.findByRole("alert", {}, { timeout: 2000 });
+    expect(alert.textContent).toContain("Could not save main.tex (disk is full)");
+
+    fireEvent.click(screen.getByRole("button", { name: "b.tex" }));
+    type(editorOf("b.tex"), "two");
+    await waitFor(async () => expect(await savedText(projects, "b.tex")).toBe("Chapter two"), {
+      timeout: 2000,
+    });
+    expect(screen.queryByRole("alert")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "main.tex" }));
+    type(editorOf("main.tex"), "% three");
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull(), { timeout: 2000 });
+    expect(await savedText(projects, "main.tex")).toContain("% one% three");
+  });
+
+  it("shows a failed save of the engine setting", async () => {
+    const projects = await openApp();
+    vi.spyOn(projects, "saveMeta").mockRejectedValueOnce(new Error("disk is full"));
+    const select = screen.getByRole("combobox", { name: "TeX engine" });
+    fireEvent.change(select, { target: { value: "xelatex" } });
+    expect((await screen.findByRole("alert")).textContent).toContain("the TeX engine setting");
+    fireEvent.change(select, { target: { value: "lualatex" } });
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
   });
 
   it("shows a text that changed outside the editor", async () => {
