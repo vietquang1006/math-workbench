@@ -72,7 +72,7 @@ describe("App shell", () => {
   it("runs the compiler from the Compile button", async () => {
     await openApp();
     fireEvent.click(screen.getByRole("button", { name: "Compile" }));
-    expect(await screen.findByText("The TeX engine is added in step 2.")).toBeTruthy();
+    expect(await screen.findByText("No TeX engine is available.")).toBeTruthy();
   });
 });
 
