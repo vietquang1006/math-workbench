@@ -117,7 +117,8 @@ export class PdfView {
   private remove(layer: Layer): void {
     if (this.next === layer) this.next = null;
     if (this.current === layer) this.current = null;
-    layer.viewer.cleanup();
+    // Only this removes the listeners of the viewer on window and document. Its cleanup() does not.
+    layer.viewer.setDocument(null);
     layer.container.remove();
     void layer.task.destroy();
   }

@@ -89,6 +89,43 @@ test.describe("@tex", () => {
     expect(await layer.evaluate((el) => el.scrollTop)).toBe(3500);
   });
 
+  test("an old PDF leaves no listeners on the page", async ({ page }) => {
+    await page.addInitScript(() => {
+      const live = { count: 0 };
+      Object.assign(window, { liveListeners: live });
+      for (const target of [window, document]) {
+        const add = target.addEventListener.bind(target);
+        target.addEventListener = (
+          type: string,
+          fn: EventListener,
+          options?: boolean | AddEventListenerOptions,
+        ) => {
+          add(type, fn, options);
+          // PDF.js removes its listeners with an abort signal.
+          const signal = typeof options === "object" ? options.signal : undefined;
+          if (!signal) return;
+          live.count++;
+          signal.addEventListener("abort", () => live.count--);
+        };
+      }
+    });
+    const show = async (word: string) => {
+      await paste(page, doc(word));
+      await expect(pdf(page).first()).toContainText(word, { timeout: 20_000 });
+      await expect(page.locator(".pdf-layer")).toHaveCount(1);
+      return page.evaluate(
+        () => (window as unknown as { liveListeners: { count: number } }).liveListeners.count,
+      );
+    };
+    await openWithText(page, doc("Zero"));
+    await compile(page);
+    await compiled(page);
+    const first = await show("One");
+    expect(first).toBeGreaterThan(0);
+    await show("Two");
+    expect(await show("Three")).toBe(first);
+  });
+
   for (const engine of ["XeLaTeX", "LuaLaTeX"]) {
     test(`${engine} compiles Vietnamese text`, async ({ page }) => {
       await openWithText(page, doc("Xin chao, tam giác $ABC$ vuông."));
