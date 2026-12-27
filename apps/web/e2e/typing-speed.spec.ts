@@ -82,8 +82,8 @@ test("typing stays smooth while a compile runs @perf", async ({ page }) => {
   await page.keyboard.press("ControlOrMeta+Home");
   await page.keyboard.press("Enter"); // the comment must not hide \\documentclass
   await page.keyboard.press("ArrowUp");
-  // Ctrl+S starts a compile at once: 3 compiles while the typing goes on.
-  for (let i = 0; i < 3; i++) {
+  // Ctrl+S starts a compile at once: 6 compiles while the typing goes on.
+  for (let i = 0; i < 6; i++) {
     await page.keyboard.press("ControlOrMeta+s");
     await page.keyboard.type("% some words while TeX is running ", { delay: 30 });
   }
