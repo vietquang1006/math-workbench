@@ -8,7 +8,7 @@ export class UnavailableCompiler implements Compiler {
     return {
       ok: false,
       log: "",
-      diagnostics: [{ level: "info", message: "No TeX engine is available." }],
+      diagnostics: [{ level: "error", message: "No TeX engine is available." }],
       ms: 0,
     };
   }
