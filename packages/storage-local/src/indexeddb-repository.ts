@@ -93,6 +93,14 @@ export class IndexedDbProjectRepository implements ProjectRepository {
     await tx.done;
   }
 
+  async saveMeta(meta: ProjectMeta): Promise<void> {
+    const tx = (await this.db).transaction("projects", "readwrite");
+    const exists = (await tx.store.getKey(meta.id)) !== undefined;
+    if (exists) await tx.store.put(meta);
+    await tx.done;
+    if (!exists) throw new Error(`No project ${meta.id}`);
+  }
+
   async saveFile(id: ProjectId, file: ProjectFile): Promise<void> {
     // Before the first "await": this line runs even when the page is about to close.
     const removeCopy = file.kind === "text" ? this.pending.add({ projectId: id, file }) : null;
