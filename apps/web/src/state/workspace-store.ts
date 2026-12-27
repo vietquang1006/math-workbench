@@ -32,6 +32,9 @@ export interface EditorTarget {
 /** A compile that gives no sign for so long is stuck, for example in an endless macro loop. */
 const STUCK_AFTER_MS = 20_000;
 
+/** The project that opens now. React StrictMode asks twice: without this, it creates two projects. */
+let opening: Promise<void> | null = null;
+
 /** The running compile. Not in the store, because the screen does not show it. */
 let running: { abort: AbortController; lastSign: number; next: boolean } | null = null;
 
@@ -67,6 +70,8 @@ function stopWhenStuck(run: NonNullable<typeof running>): void {
   else window.setTimeout(() => running === run && stopWhenStuck(run), STUCK_AFTER_MS - silence);
 }
 
+const messageOf = (e: unknown): string => (e instanceof Error ? e.message : String(e));
+
 export const useWorkspace = create<WorkspaceState>((set, get) => ({
   project: null,
   activePath: null,
@@ -75,18 +80,9 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   target: null,
   loadError: null,
 
-  async openLastOrCreate({ projects }) {
-    try {
-      const [latest] = await projects.list();
-      let project = latest ? await projects.get(latest.id) : undefined;
-      if (!project) {
-        project = createProject("My first project");
-        await projects.save(project);
-      }
-      set({ project, activePath: project.meta.mainFile, loadError: null });
-    } catch (e) {
-      set({ loadError: e instanceof Error ? e.message : String(e) });
-    }
+  openLastOrCreate(services) {
+    opening ??= open(services).finally(() => (opening = null));
+    return opening;
   },
 
   setActivePath(path) {
@@ -145,7 +141,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     } catch (e) {
       outcome = run.abort.signal.aborted
         ? { compile: { status: "idle" } }
-        : { compile: { status: "crashed", error: e instanceof Error ? e.message : String(e) } };
+        : { compile: { status: "crashed", error: messageOf(e) } };
     }
     running = null;
     // Another project can be open now.
@@ -172,6 +168,20 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     set({ target: null });
   },
 }));
+
+async function open({ projects }: Services): Promise<void> {
+  try {
+    const [latest] = await projects.list();
+    let project = latest ? await projects.get(latest.id) : undefined;
+    if (!project) {
+      project = createProject("My first project");
+      await projects.save(project);
+    }
+    useWorkspace.setState({ project, activePath: project.meta.mainFile, loadError: null });
+  } catch (e) {
+    useWorkspace.setState({ loadError: messageOf(e) });
+  }
+}
 
 function textAt(project: Project | null, path: FilePath | null | undefined): string | null {
   if (!project || !path) return null;

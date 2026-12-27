@@ -1,3 +1,4 @@
+import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { EditorView } from "@codemirror/view";
@@ -66,6 +67,17 @@ describe("App shell", () => {
     expect(screen.getByRole("textbox", { name: "Source of main.tex" }).textContent).toContain(
       "\\documentclass{article}",
     );
+    expect(await projects.list()).toHaveLength(1);
+  });
+
+  it("creates only one starter project when React runs the effect twice", async () => {
+    const projects = new InMemoryProjectRepository();
+    render(
+      <StrictMode>
+        <App services={{ projects, compiler: new UnavailableCompiler() }} />
+      </StrictMode>,
+    );
+    await screen.findByRole("textbox", { name: "Source of main.tex" });
     expect(await projects.list()).toHaveLength(1);
   });
 
