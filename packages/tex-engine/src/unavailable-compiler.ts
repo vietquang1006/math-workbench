@@ -1,17 +1,14 @@
 import type { CompileRequest, CompileResult, Compiler } from "@lw/core";
 
 /**
- * Placeholder Compiler until the BusyTeX worker is built (step 2).
- * It keeps the app runnable and shows where the real engine plugs in.
+ * A Compiler that never compiles. For tests of the parts of the app that do not need TeX.
  */
 export class UnavailableCompiler implements Compiler {
-  async init(): Promise<void> {}
-
   async compile(_request: CompileRequest): Promise<CompileResult> {
     return {
       ok: false,
       log: "",
-      diagnostics: [{ level: "info", message: "The TeX engine is added in step 2." }],
+      diagnostics: [{ level: "error", message: "No TeX engine is available." }],
       ms: 0,
     };
   }

@@ -13,6 +13,9 @@ interface CodeEditorProps {
   previewMode: PreviewMode;
   /** The text of the main file when it is not the file in this editor, for its macros. */
   mainText: string | null;
+  /** A line to show, or null. The editor moves the cursor there and calls onTargetReached. */
+  targetLine: number | null;
+  onTargetReached(): void;
 }
 
 interface Editor {
@@ -24,7 +27,8 @@ interface Editor {
  * React wrapper of CodeMirror. React owns only the outer <div>; the EditorView owns all inside it.
  * Use a `key` per file: each file then has its own undo history.
  */
-export function CodeEditor({ label, value, onChange, previewMode, mainText }: CodeEditorProps) {
+export function CodeEditor(props: CodeEditorProps) {
+  const { label, value, onChange, previewMode, mainText, targetLine, onTargetReached } = props;
   const host = useRef<HTMLDivElement>(null);
   const editor = useRef<Editor | null>(null);
   /** The last text that the editor sent or received: tells our own changes from outside ones. */
@@ -74,6 +78,20 @@ export function CodeEditor({ label, value, onChange, previewMode, mainText }: Co
     // The text changed outside the editor.
     view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } });
   }, [value]);
+
+  const reached = useEffectEvent(() => onTargetReached());
+  useEffect(() => {
+    const view = editor.current?.view;
+    if (!view || targetLine === null) return;
+    // The text can have fewer lines than at the time of the compile.
+    const line = view.state.doc.line(Math.min(Math.max(targetLine, 1), view.state.doc.lines));
+    view.dispatch({
+      selection: { anchor: line.from + line.text.search(/\S|$/) },
+      effects: EditorView.scrollIntoView(line.from, { y: "center" }),
+    });
+    view.focus();
+    reached();
+  }, [targetLine]);
 
   return <div ref={host} className="code-editor" />;
 }

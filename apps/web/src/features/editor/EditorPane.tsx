@@ -47,6 +47,8 @@ function FileEditor({ path }: { path: string }) {
   );
   const editActive = useWorkspace((s) => s.editActive);
   const previewMode = usePreviewMode((s) => s.mode);
+  const targetLine = useWorkspace((s) => (s.target?.path === path ? s.target.line : null));
+  const targetReached = useWorkspace((s) => s.targetReached);
   const scheduleSave = useDelayedSave(path);
 
   return (
@@ -55,6 +57,8 @@ function FileEditor({ path }: { path: string }) {
       value={text ?? ""}
       mainText={mainText}
       previewMode={previewMode}
+      targetLine={targetLine}
+      onTargetReached={targetReached}
       onChange={(value) => {
         editActive(value);
         scheduleSave();

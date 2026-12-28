@@ -6,3 +6,4 @@ export { findMathRegion, type MathDelimiter, type MathRegion } from "./math-regi
 export { closeOpenGroups } from "./close-groups";
 export { extractMacros, extractPreamble, type KatexMacros } from "./macros";
 export { toKatexSource } from "./katex-source";
+export { findMissingFileLine, parseTexLog, type LogMessage, type TexLogOptions } from "./tex-log";

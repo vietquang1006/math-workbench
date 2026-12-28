@@ -15,6 +15,11 @@ export class InMemoryProjectRepository implements ProjectRepository {
   async save(project: Project): Promise<void> {
     this.projects.set(project.meta.id, structuredClone(project));
   }
+  async saveMeta(meta: ProjectMeta): Promise<void> {
+    const p = this.projects.get(meta.id);
+    if (!p) throw new Error(`No project ${meta.id}`);
+    this.projects.set(meta.id, { ...p, meta: { ...meta } });
+  }
   async saveFile(id: ProjectId, file: ProjectFile): Promise<void> {
     const p = this.projects.get(id);
     if (!p) throw new Error(`No project ${id}`);

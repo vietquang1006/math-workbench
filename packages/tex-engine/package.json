@@ -11,6 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@lw/core": "workspace:*"
+    "@lw/core": "workspace:*",
+    "@lw/latex-tools": "workspace:*"
   }
 }

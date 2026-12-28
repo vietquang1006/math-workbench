@@ -5,7 +5,13 @@
 import { createContext, useContext } from "react";
 import type { Compiler, ProjectRepository } from "@lw/core";
 import { IndexedDbProjectRepository } from "@lw/storage-local";
-import { UnavailableCompiler } from "@lw/tex-engine";
+import { BusyTexCompiler } from "@lw/tex-engine";
+
+/**
+ * TeX Live files that are not in the base set come from here (decision 0009). The server sees the
+ * names of the files, never the document. packages/tex-engine keeps them in the browser.
+ */
+const PACKAGE_SERVER = "https://texlive2026.texlyre.org";
 
 export interface Services {
   projects: ProjectRepository;
@@ -15,7 +21,10 @@ export interface Services {
 export function createBrowserServices(): Services {
   return {
     projects: new IndexedDbProjectRepository(),
-    compiler: new UnavailableCompiler(),
+    compiler: new BusyTexCompiler({
+      assetsBase: `${import.meta.env.BASE_URL}core/busytex`,
+      packageServer: PACKAGE_SERVER,
+    }),
   };
 }
 

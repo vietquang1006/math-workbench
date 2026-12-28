@@ -1,2 +1,2 @@
-export type { FromWorker, ToWorker } from "./protocol";
+export { BusyTexCompiler, type BusyTexOptions } from "./busytex-compiler";
 export { UnavailableCompiler } from "./unavailable-compiler";

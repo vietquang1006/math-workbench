@@ -1,6 +1,7 @@
 :root {
   color-scheme: light dark;
   font-family: system-ui, sans-serif;
+  --error: light-dark(#b3261e, #ff8a80);
   --border: color-mix(in srgb, currentColor 20%, transparent);
 }
 * {
@@ -11,7 +12,7 @@ body {
 }
 .shell {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   height: 100dvh;
 }
 .topbar {
@@ -27,6 +28,11 @@ body {
 .project-name {
   flex: 1;
   opacity: 0.8;
+}
+.save-errors .error {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
 }
 .panes {
   display: grid;
@@ -118,12 +124,111 @@ body {
   flex: 1;
   max-height: 100%;
 }
-.diagnostics .error {
-  color: #d33;
+.status {
+  max-width: 22rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.status.bad {
+  color: var(--error);
+}
+.pdf {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+.pdf-empty {
+  flex: 1;
+  padding: 0.5rem 1rem;
+}
+.pdf-viewer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pdf-toolbar {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.old-pdf {
+  margin-right: auto;
+  color: var(--error);
+}
+.pdf-host {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+/* PDF.js needs a container with "position: absolute". */
+.pdf-layer {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+}
+.error-panel {
+  max-height: 40%;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.error-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.error-panel .row {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 0.35rem 0.75rem;
+}
+.error-panel button.row {
+  cursor: pointer;
+}
+.error-panel button.row:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.error-panel button.row:focus-visible {
+  outline: 2px solid;
+  outline-offset: -2px;
+}
+.error-panel .error b {
+  color: var(--error);
+}
+.error-panel li.error {
+  padding: 0;
+  color: inherit;
+}
+.error-panel .warning b {
+  color: light-dark(#8a5a00, #e3b341);
+}
+.error-panel .place {
+  opacity: 0.75;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.error-panel details {
+  padding: 0.35rem 0.75rem;
+}
+.error-panel pre {
+  font-size: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .error {
   padding: 1rem;
-  color: #d33;
+  color: var(--error);
 }
 @media (max-width: 800px) {
   .panes {

@@ -39,6 +39,17 @@ describe("IndexedDbProjectRepository", () => {
     expect(back?.meta.updatedAt).toBeGreaterThan(1);
   });
 
+  it("saveMeta() changes the settings and keeps the files", async () => {
+    const repo = freshRepo();
+    const p = createProject("A");
+    await repo.save(p);
+    await repo.saveMeta({ ...p.meta, engine: "xelatex" });
+    const back = await repo.get(p.meta.id);
+    expect(back?.meta.engine).toBe("xelatex");
+    expect(back?.files).toEqual(p.files);
+    await expect(repo.saveMeta(createProject("B").meta)).rejects.toThrow("No project");
+  });
+
   it("lists newest first, and deletes projects with their files", async () => {
     const repo = freshRepo();
     const a = createProject("A", 1);

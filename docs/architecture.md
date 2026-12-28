@@ -38,3 +38,10 @@
 | Where  | main thread, popup under the cursor | Web Worker, PDF pane                         |
 | When   | each change (once per frame)        | after ~1 s without typing                    |
 | Time   | < 10 ms                             | 0.5 s to a few seconds                       |
+
+## How a compile runs
+
+1. `state/auto-compile.ts` sees a change and waits 1 s. `workspace-store.ts` starts the compile, or remembers that a newer text waits.
+2. `BusyTexCompiler` (main thread) sends the files to its worker (`protocol.ts`). Cancel = end the worker.
+3. The worker (`worker.ts`, `CompileSession`) gives the engine the project, the package files of earlier compiles, and the auxiliary files of the last compile. It runs TeX again only while the auxiliary files change.
+4. The main thread turns the log into errors and warnings (`parseTexLog` in `latex-tools`). `PdfView` draws the new PDF out of sight and then replaces the old one at the same scroll position.
